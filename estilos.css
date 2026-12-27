@@ -1,0 +1,458 @@
+/* Portfolio de Luciano Diotallevi
+   Idea visual: la hoja de ruta de un despacho. Tinta negra sobre papel blanco,
+   reglas gruesas como en una etiqueta de envío y amarillo de seguridad
+   (el de las marcas del piso de un depósito) solo para lo que está en curso. */
+
+:root {
+  --papel: #ffffff;
+  --tinta: #000000;
+  --texto: #2b2f33;
+  --grafito: #5f656c;
+  --hormigon: #eceff1;
+  --cinta: #ffd100;
+  --ancho: 68rem;
+  --medida: 40rem;
+  --regla: 3px solid var(--tinta);
+  --regla-fina: 1.5px solid var(--tinta);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--texto);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--tinta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  background: var(--cinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--cinta);
+}
+
+.envoltorio {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--cinta);
+  font-weight: 700;
+  z-index: 10;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* Barra superior */
+.barra {
+  border-bottom: var(--regla);
+}
+
+.barra .envoltorio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.marca {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.barra nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.barra nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.barra nav a:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* Portada */
+.portada {
+  padding-block: 4.5rem 4rem;
+}
+
+.portada h1 {
+  margin: 0;
+  max-width: 11ch;
+  color: var(--tinta);
+  font-stretch: 68%;
+  font-weight: 850;
+  font-size: clamp(3.4rem, 12vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.rol {
+  margin: 1.1rem 0 0;
+  color: var(--tinta);
+  font-stretch: 85%;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.bajada {
+  max-width: var(--medida);
+  margin: 1.25rem 0 0;
+  font-size: 1.1875rem;
+}
+
+/* Ficha con los datos clave, como los campos de una etiqueta de envío */
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 54rem;
+  margin: 2.5rem 0 0;
+  border: var(--regla);
+}
+
+.ficha > div {
+  padding: 0.8rem 1rem;
+  border-left: var(--regla-fina);
+}
+
+.ficha > div:first-child {
+  border-left: 0;
+}
+
+.ficha dt,
+.herramientas dt {
+  color: var(--grafito);
+  font-size: 0.875rem;
+}
+
+.ficha dd,
+.herramientas dd {
+  margin: 0.15rem 0 0;
+  color: var(--tinta);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border: 2px solid var(--tinta);
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--cinta);
+}
+
+.boton-principal {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.boton-principal:hover {
+  background: var(--cinta);
+  color: var(--tinta);
+}
+
+/* Secciones */
+.seccion {
+  padding-block: 4rem;
+  border-top: var(--regla);
+}
+
+.seccion h2 {
+  margin: 0 0 1rem;
+  color: var(--tinta);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.intro {
+  max-width: var(--medida);
+  margin: 0 0 2.5rem;
+}
+
+.seccion .acciones {
+  margin-top: 0;
+}
+
+/* Hoja de ruta de proyectos: cada proyecto es una parada */
+.ruta {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parada {
+  position: relative;
+  padding: 0 0 2.75rem 3rem;
+}
+
+.parada:last-child {
+  padding-bottom: 0;
+}
+
+/* nodo de la parada */
+.parada::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--papel);
+}
+
+/* tramo hasta la parada siguiente */
+.parada::after {
+  content: "";
+  position: absolute;
+  top: 1.65rem;
+  bottom: -0.15rem;
+  left: calc(0.75rem - 1.5px);
+  border-left: 3px solid var(--tinta);
+}
+
+.parada:last-child::after {
+  display: none;
+}
+
+.parada-entregada::before {
+  background: var(--tinta);
+}
+
+.parada-en-camino::before {
+  background: var(--cinta);
+  animation: latido 2.4s ease-out infinite;
+}
+
+.parada-en-camino::after,
+.parada-programada::after {
+  border-left: 3px dashed var(--grafito);
+}
+
+.parada-programada::before {
+  border-color: var(--grafito);
+}
+
+@keyframes latido {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 209, 0, 0.9);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.75rem rgba(255, 209, 0, 0);
+  }
+}
+
+.estado {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.05rem 0.55rem;
+  border: 2px solid var(--tinta);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.parada-entregada .estado {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.parada-en-camino .estado {
+  background: var(--cinta);
+  color: var(--tinta);
+}
+
+.parada-programada .estado {
+  border-color: var(--grafito);
+  color: var(--grafito);
+}
+
+.parada h3 {
+  margin: 0 0 0.4rem;
+  color: var(--tinta);
+  font-stretch: 85%;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.parada p {
+  max-width: var(--medida);
+  margin: 0 0 0.5rem;
+}
+
+.parada .enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 700;
+}
+
+.parada .cuando {
+  margin-bottom: 0;
+  color: var(--grafito);
+  font-size: 0.9375rem;
+}
+
+/* Sobre mí */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.texto p {
+  max-width: var(--medida);
+  margin: 0 0 1rem;
+}
+
+.dos-columnas h3 {
+  margin: 0 0 0.75rem;
+  color: var(--tinta);
+  font-stretch: 85%;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.logros {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  border-top: var(--regla-fina);
+}
+
+.logros li {
+  padding: 0.7rem 0;
+  border-bottom: var(--regla-fina);
+}
+
+.logros strong {
+  margin-right: 0.3rem;
+  color: var(--tinta);
+  font-stretch: 85%;
+  font-size: 1.2rem;
+}
+
+.herramientas {
+  margin: 0;
+}
+
+.herramientas div + div {
+  margin-top: 0.75rem;
+}
+
+/* Pie */
+.pie {
+  padding-block: 2rem;
+  border-top: var(--regla);
+  background: var(--hormigon);
+  color: var(--grafito);
+  font-size: 0.9375rem;
+}
+
+.pie p {
+  max-width: var(--medida);
+  margin: 0 0 0.4rem;
+}
+
+.pie p:last-child {
+  margin-bottom: 0;
+}
+
+/* Celular */
+@media (max-width: 52rem) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .portada {
+    padding-block: 3rem;
+  }
+
+  .ficha {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha > div {
+    border-left: 0;
+    border-top: var(--regla-fina);
+  }
+
+  .ficha > div:first-child {
+    border-top: 0;
+  }
+
+  .parada {
+    padding-left: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .parada-en-camino::before {
+    animation: none;
+  }
+}
