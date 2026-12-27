@@ -1,7 +1,6 @@
-/* Portfolio de Luciano Diotallevi
-   Idea visual: la hoja de ruta de un despacho. Tinta negra sobre papel blanco,
-   reglas gruesas como en una etiqueta de envío y amarillo de seguridad
-   (el de las marcas del piso de un depósito) solo para lo que está en curso. */
+/* Estilos del portfolio.
+   Colores: negro y blanco como una etiqueta de envío,
+   y amarillo solo para marcar lo que está en curso. */
 
 :root {
   --papel: #ffffff;
